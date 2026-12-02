@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+.tools
+.impeccable
+node_modules
+vendor
+public/hot
+public/build
+public/storage
+storage
+bootstrap/cache/*.php
+docs/screenshots
+test-results
+playwright-report
+*.gguf
+*.zip

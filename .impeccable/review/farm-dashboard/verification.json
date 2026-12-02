@@ -1,0 +1,22 @@
+{
+  "responsiveChecks": 20,
+  "totals": {
+    "production": "400000.00",
+    "harvest": "12.000",
+    "transferred": "120000.00",
+    "revenue": "60000.00",
+    "cogs": "30000.00",
+    "loss": "10000.00",
+    "profit": "20000.00",
+    "wip": "280000.00",
+    "difference": "-340000.00"
+  },
+  "own_picks": [
+    15,
+    16,
+    17
+  ],
+  "purchase_pick": 17,
+  "plants": 2,
+  "pageErrors": []
+}

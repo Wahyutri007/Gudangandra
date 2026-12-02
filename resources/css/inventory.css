@@ -1,0 +1,107 @@
+/* Stok is read by date, movement, remaining quantity, then batch. */
+.warehouse-ui .stock-correction { max-width: 840px; margin-bottom: 20px; scroll-margin-top: 96px; }
+.warehouse-ui .inventory-workspace .stock-correction { max-width: none; }
+.warehouse-ui .stock-correction .section-title { align-items: start; gap: 16px; }
+.warehouse-ui .stock-correction h2 { font-size: 17px; }
+.warehouse-ui .stock-correction .field { font-size: 12px; font-weight: 500; }
+.warehouse-ui .stock-correction input, .warehouse-ui .stock-correction select { min-height: 44px; font-size: 14px; }
+.stock-correction-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stock-correction-result { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-block: 16px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.stock-correction-result > strong { color: var(--color-primary); }
+.stock-correction-note, .stock-correction-cost { margin-top: 16px; }
+.stock-correction-cost { max-width: 320px; margin-bottom: 8px; }
+.stock-correction-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 20px; }
+.stock-correction-footer p { max-width: 60ch; }
+.stock-correction-footer .btn { flex-shrink: 0; min-height: 44px; }
+@media (max-width: 767px) {
+    .stock-correction-fields { grid-template-columns: 1fr; gap: 16px; }
+    .warehouse-ui .stock-correction input, .warehouse-ui .stock-correction select { font-size: 16px; }
+    .stock-correction-footer { flex-direction: column; align-items: stretch; gap: 16px; }
+}
+.warehouse-ui .inventory-workspace { max-width: 1440px; margin-inline: auto; }
+.warehouse-ui .inventory-workspace .page-header h1 { font-size: 24px; line-height: 1.35; }
+.warehouse-ui .inventory-workspace .page-header p { font-size: 13px; color: var(--color-muted); }
+.warehouse-ui .inventory-filters { padding: 20px; margin-bottom: 20px; }
+.inventory-filter-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.warehouse-ui .inventory-filters .field { font-size: 12px; font-weight: 500; gap: 8px; }
+.warehouse-ui .inventory-filters input, .warehouse-ui .inventory-filters select { font-size: 14px; min-height: 44px; }
+.inventory-filter-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.inventory-filter-toolbar > .field { width: min(100%, 440px); }
+.inventory-filter-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.warehouse-ui .inventory-workspace .btn { min-height: 44px; font-size: 13px; }
+.inventory-filter-advanced { margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--color-border); }
+.inventory-filter-advanced summary, .stock-calculation summary { cursor: pointer; color: var(--color-muted); font-size: 12px; padding-block: 10px; width: fit-content; }
+.inventory-filter-advanced summary:hover, .stock-calculation summary:hover { color: var(--color-primary); }
+.inventory-filter-advanced summary:focus-visible, .stock-calculation summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: 4px; }
+.inventory-filter-advanced summary .badge { margin-left: 8px; }
+.inventory-filter-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding-top: 8px; }
+.warehouse-ui .inventory-workspace .stock-day { padding: 20px; margin-bottom: 20px; }
+.warehouse-ui .stock-day-full .section-title { align-items: start; margin-bottom: 16px; }
+.warehouse-ui .stock-day-full .section-title h2 { font-size: 17px; }
+.warehouse-ui .stock-day-full .section-title .small { font-size: 12px; margin-top: 4px; }
+.stock-position-date { display: inline-flex; align-items: center; gap: 8px; color: var(--color-muted); font-size: 12px; white-space: nowrap; padding-block: 4px; }
+.stock-position-date .icon { width: 16px; height: 16px; }
+.warehouse-ui .stock-day-full .stock-day-metrics { margin: 0 0 4px; padding-block: 16px; border-block: 1px solid var(--color-border); gap: 0; }
+.stock-day-full .stock-day-metrics > div { padding: 8px 16px; min-width: 0; }
+.stock-day-full .stock-day-metrics > div:first-child { padding-left: 0; }
+.warehouse-ui .stock-day-full .stock-day-metrics dt { font-size: 12px; color: var(--color-muted); }
+.warehouse-ui .stock-day-full .stock-day-metrics dd { font-size: 28px; font-weight: 600; letter-spacing: -.025em; margin-top: 8px; }
+.stock-day-full .stock-unit { font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.stock-day-full .stock-metric-remaining { background: var(--color-success-bg); border-radius: 8px; }
+.stock-day-full .stock-metric-remaining dt { color: var(--color-primary); }
+.stock-calculation { margin-block: 0 12px; }
+.stock-calculation p { padding-bottom: 8px; max-width: 80ch; }
+.warehouse-ui .stock-day-full .stock-remaining-value { padding-block: 12px; margin-top: 0; font-size: 14px; border-top: 1px solid var(--color-border); }
+.warehouse-ui .stock-day-full > .small { font-size: 12px; max-width: 80ch; line-height: 1.7; }
+.warehouse-ui .stock-day-full > .empty { padding: 24px 16px 12px; }
+.warehouse-ui .stock-day-full > .empty .icon { width: 28px; height: 28px; margin-bottom: 8px; }
+.warehouse-ui .stock-day-full > .empty h3 { font-size: 14px; color: var(--color-text); }
+.warehouse-ui .stock-day-full > .empty p { font-size: 12px; max-width: 64ch; margin: 4px auto 0; }
+.warehouse-ui .inventory-workspace .card-header { padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
+.warehouse-ui .inventory-workspace .card-header h2 { font-size: 16px; }
+.warehouse-ui .inventory-workspace table { font-size: 13px; }
+.warehouse-ui .inventory-workspace th { color: var(--color-muted); font-size: 12px; }
+.warehouse-ui .inventory-workspace td { line-height: 1.6; }
+.warehouse-ui .inventory-workspace tbody td .small { font-size: 12px; }
+.warehouse-ui .inventory-workspace td.numeric { font-variant-numeric: tabular-nums; }
+.warehouse-ui .inventory-workspace td[data-label="Sisa gudang"] { color: var(--color-primary); font-weight: 600; }
+.warehouse-ui .inventory-workspace .stock-day-actions { gap: 4px; }
+.warehouse-ui .inventory-workspace .stock-day-actions .btn { font-size: 12px; min-height: 36px; white-space: nowrap; }
+.inventory-workspace .pagination:empty { display: none; }
+.warehouse-ui .inventory-workspace .empty { padding: 24px 16px; font-size: 13px; }
+.warehouse-ui .inventory-workspace .empty h3 { font-size: 14px; }
+.inventory-workspace .empty .btn { margin-top: 16px; }
+@media (min-width: 768px) and (max-width: 1100px) {
+    .inventory-filter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .inventory-filter-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .warehouse-ui .stock-day-full .stock-day-metrics dd { font-size: 23px; }
+    .stock-day-full .stock-day-metrics > div { padding-inline: 8px; }
+    .inventory-workspace .stock-day-table { min-width: 980px; }
+}
+@media (max-width: 767px) {
+    .warehouse-ui .inventory-workspace .page-header h1 { font-size: 21px; }
+    .warehouse-ui .inventory-filters, .warehouse-ui .inventory-workspace .stock-day { padding: 16px; }
+    .inventory-filter-fields, .inventory-filter-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .inventory-filter-fields > :nth-child(n+3) { grid-column: 1 / -1; }
+    .warehouse-ui .inventory-filters input, .warehouse-ui .inventory-filters select { font-size: 16px; }
+    .inventory-filter-toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
+    .inventory-filter-toolbar > .field { width: 100%; }
+    .inventory-filter-actions { justify-content: end; }
+    .inventory-filter-options > :nth-child(3) { grid-column: 1 / -1; }
+    .warehouse-ui .stock-day-full .section-title { gap: 4px; }
+    .warehouse-ui .stock-day-full .section-title h2 { font-size: 16px; }
+    .stock-position-date { display: none; }
+    .warehouse-ui .stock-day-full .stock-day-metrics { gap: 12px 8px; padding-block: 12px; }
+    .stock-day-full .stock-day-metrics > div { padding: 8px; }
+    .stock-day-full .stock-day-metrics > div:first-child { padding-left: 8px; }
+    .warehouse-ui .stock-day-full .stock-day-metrics dd { font-size: 23px; }
+    .warehouse-ui .stock-day-full .stock-remaining-value { flex-direction: column; gap: 4px; font-size: 13px; }
+    .stock-day-full .stock-remaining-value strong { font-size: 17px; }
+    .warehouse-ui .inventory-workspace .card-header { padding: 16px; }
+    .warehouse-ui .inventory-workspace .stock-day-table td { font-size: 13px; }
+    .warehouse-ui .inventory-workspace .stock-day-table td[data-label]::before { font-size: 12px; color: var(--color-muted); }
+}
+@media print {
+    .inventory-filters, .stock-calculation { display: none; }
+    .inventory-workspace .stock-day-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

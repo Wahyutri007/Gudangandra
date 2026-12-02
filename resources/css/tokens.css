@@ -1,0 +1,21 @@
+/* Primitive -> semantic -> component. Brand values live here. */
+:root {
+ --green-50:#eff8f2; --green-100:#dcefe3; --green-600:#24764e; --green-700:#1c6040; --green-900:#123d2d;
+ --neutral-0:#fff; --neutral-50:#f7f8fa; --neutral-100:#f0f2f4; --neutral-200:#e3e7eb; --neutral-400:#8c97a5; --neutral-500:#657384; --neutral-700:#3b4857; --neutral-900:#1c2937;
+ --amber-50:#fff8e9; --amber-700:#976314; --red-50:#fff0ef; --red-700:#b33a35; --blue-50:#eef4ff; --blue-700:#3e66ac;
+ --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-5:1.25rem; --space-6:1.5rem; --space-8:2rem; --space-10:2.5rem; --space-12:3rem; --space-16:4rem;
+ --radius-sm:.375rem; --radius-md:.625rem; --radius-lg:1rem; --radius-full:999px;
+ --text-xs:.75rem; --text-sm:.875rem; --text-base:1rem; --text-lg:1.125rem; --text-xl:1.375rem; --text-2xl:1.75rem; --text-3xl:2rem;
+ --font-sans:'Public Sans','Segoe UI',sans-serif; --shadow-sm:none; --shadow-lg:0 12px 40px rgb(28 41 55 / .1); --duration-fast:150ms;
+ --color-primary:var(--green-600); --color-primary-hover:var(--green-700); --color-primary-foreground:var(--neutral-0);
+ --color-background:var(--neutral-50); --color-surface:var(--neutral-0); --color-text:var(--neutral-900); --color-muted:var(--neutral-500); --color-border:var(--neutral-200);
+ --color-success:var(--green-700); --color-success-bg:var(--green-50); --color-warning:var(--amber-700); --color-warning-bg:var(--amber-50); --color-danger:var(--red-700); --color-danger-bg:var(--red-50); --color-info:var(--blue-700); --color-info-bg:var(--blue-50);
+ --spacing-page:var(--space-8); --control-height:2.875rem; --opacity-disabled:.55;
+ --sidebar-bg:var(--color-surface); --sidebar-width:15.5rem; --nav-active-bg:var(--color-success-bg); --nav-active-fg:var(--color-primary);
+ --card-bg:var(--color-surface); --card-radius:var(--radius-lg); --card-border:var(--color-border); --card-padding:var(--space-6); --card-shadow:var(--shadow-sm);
+ --button-bg:var(--color-primary); --button-hover:var(--color-primary-hover); --button-fg:var(--color-primary-foreground); --button-radius:var(--radius-md); --button-padding:var(--space-4);
+ --input-bg:var(--color-surface); --input-border:var(--color-border); --input-focus:var(--color-primary); --input-radius:var(--radius-md);
+ --table-header-bg:var(--color-background); --table-header-fg:var(--color-muted); --table-border:var(--color-border);
+ --badge-radius:var(--radius-full); --badge-bg:var(--color-success-bg); --badge-fg:var(--color-success);
+ --dialog-bg:var(--color-surface); --dialog-radius:var(--radius-lg); --dialog-shadow:var(--shadow-lg);
+}

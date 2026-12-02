@@ -1,0 +1,5 @@
+@props(['document','outstanding'])
+@if($document->status==='final' && ($document->payload['entry_mode'] ?? '')==='simple')
+<div class="card gap" style="margin-bottom:1.5rem"><div class="row between"><div><strong>Catatan sudah tersimpan</strong><p class="small muted">{{ in_array($document->type,['purchase','sale']) ? 'Stok dan sisa pembayaran sudah diperbarui.' : 'Pembayaran dan saldo sudah diperbarui.' }}</p></div><div class="row"><a class="btn secondary" href="{{ route('dashboard') }}">Beranda</a>@can('transact',$document->type)<a class="btn" href="{{ route('transactions.create',$document->type) }}">Catat berikutnya <x-icon name="plus"/></a>@endcan
+@if(in_array($document->type,['purchase','sale']) && bccomp($outstanding,'0',2)>0)@can('transact',$document->type==='sale'?'customer_receipt':'farmer_payment')<a class="btn secondary" href="{{ route('transactions.create',['type'=>$document->type==='sale'?'customer_receipt':'farmer_payment','party'=>$document->party_id]) }}">{{ $document->type==='sale'?'Terima pembayaran':'Bayar petani' }}</a>@endcan @endif</div></div></div>
+@endif
