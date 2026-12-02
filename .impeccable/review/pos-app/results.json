@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "checks": [
+    "admin-favorites-390",
+    "admin-chart-390",
+    "admin favorite persists after reload and navigation",
+    "cashier-home-390",
+    "empty cashier favorites persist without changing admin favorites",
+    "cashier denied /laporan",
+    "cashier denied /pengaturan",
+    "cashier denied /master/users",
+    "cashier denied /master/prices",
+    "cashier denied /transaksi/expense/baru",
+    "cashier recording purchase",
+    "cashier recording sale",
+    "cashier recording return",
+    "cashier recording harvest",
+    "cashier-favorites-320",
+    "cashier-favorites-390",
+    "cashier-favorites-768",
+    "cashier-favorites-1024"
+  ],
+  "errors": []
+}

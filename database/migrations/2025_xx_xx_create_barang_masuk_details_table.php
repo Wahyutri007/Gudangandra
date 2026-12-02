@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
     public function up(): void {
+        if (Schema::hasTable('barang_masuk_details')) return;
         Schema::create('barang_masuk_details', function (Blueprint $table) {
             $table->id();
             $table->foreignId('barang_masuk_id')->constrained('barang_masuk')->onDelete('cascade');

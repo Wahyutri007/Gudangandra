@@ -13,11 +13,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        app(\App\Services\Catalog::class)->prepare();
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach(['Listrik','Air','Transportasi','BBM','Konsumsi','Sewa','Perawatan','Peralatan','Bibit','Pupuk','Obat','Upah pekerja','Lainnya'] as $name) {
+            \Illuminate\Support\Facades\DB::table('categories')->updateOrInsert(['type'=>'expense','name'=>$name],['active'=>true,'created_at'=>now(),'updated_at'=>now()]);
+        }
     }
 }

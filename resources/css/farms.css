@@ -1,0 +1,66 @@
+.warehouse-ui .harvest-fields { grid-template-columns: minmax(160px, 240px) minmax(140px, 220px); }
+.warehouse-ui .harvest-fields > p { grid-column: 1 / -1; margin: 0; }
+.farm-plants { min-width: 0; border: 0; padding: 0; }
+.farm-plants legend { font-weight: 600; margin-bottom: 8px; }
+.farm-plants label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.farm-plants .field { display: grid; margin-top: 12px; }
+.farm-plant-options { max-height: 280px; overflow-y: auto; margin-top: 8px; }
+.farm-period-form { max-width: 640px; }
+.farm-master-layout { align-items: start; }
+.farm-master-layout .catalog-toolbar { padding: 16px 20px; }
+.farm-master-table td { white-space: normal; }
+.farm-master-table td:last-child { min-width: 220px; }
+.farm-master-table .row { flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1199px) {
+    .farm-master-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.farm-plants input[type="checkbox"] { width: 18px; height: 18px; min-height: 18px; padding: 0; accent-color: var(--color-primary); }
+.farm-dashboard-filters { display: grid; grid-template-columns: repeat(2, minmax(150px, 1.5fr)) repeat(2, minmax(135px, 1fr)) auto; gap: 16px; align-items: end; }
+@media (max-width: 1199px) {
+    .farm-dashboard-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .farm-dashboard-filters .btn { grid-column: 1 / -1; justify-self: start; }
+}
+.farm-period-history td { white-space: normal; }
+#periode .card-header { display: block; }
+#periode .card-header h2 { margin-bottom: 8px; }
+.farm-period-history td:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.farm-result-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; }
+.farm-result-summary > p { grid-column: 1 / -1; max-width: 100ch; }
+.farm-result-summary h2 { margin-bottom: 12px; }
+.farm-result-summary dl { margin: 0; }
+.farm-result-summary dl > div { display: flex; justify-content: space-between; gap: 24px; padding: 10px 0; border-bottom: 1px solid var(--color-border); }
+.farm-result-summary dt { font-size: 13px; }
+.farm-result-summary dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.farm-result-summary .farm-net { padding-top: 16px; border-bottom: 0; }
+.farm-comparison { display: grid; gap: 20px; }
+.farm-comparison-row { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 3fr); gap: 24px; padding-block: 12px; border-bottom: 1px solid var(--color-border); }
+.farm-comparison-bars { display: grid; gap: 8px; }
+.farm-comparison-bars > div { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(115px, auto); align-items: center; gap: 12px; font-size: 12px; }
+.farm-comparison-bars strong { text-align: right; font-variant-numeric: tabular-nums; }
+.farm-comparison-bars meter { width: 100%; height: 18px; accent-color: #ba772c; }
+.farm-comparison-bars meter::-webkit-meter-bar { background: var(--color-bg, #f4f6f8); border: 0; border-radius: 3px; }
+.farm-comparison-bars meter::-webkit-meter-optimum-value { background: #ba772c; border-radius: 3px; }
+.farm-comparison-bars .farm-revenue-meter::-webkit-meter-optimum-value { background: var(--color-primary); }
+.farm-comparison-bars .farm-revenue-meter { accent-color: var(--color-primary); }
+.farm-financial-table th, .farm-financial-table td { white-space: normal; min-width: 120px; }
+.farm-financial-table details p { margin-top: 8px; }
+.farm-total-row { background: var(--color-bg, #f4f6f8); font-weight: 600; }
+.farm-pick-filter { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 24px; align-items: end; }
+.farm-pick-filter .field { width: 180px; }
+.farm-pick-filter p { max-width: 55ch; }
+@media (max-width: 767px) {
+    .farm-master-table td:last-child { grid-column: 1 / -1; min-width: 0; padding-top: 8px; }
+    .farm-master-table .btn { min-height: 44px; }
+    .warehouse-ui .harvest-fields { grid-template-columns: minmax(0, 1fr); }
+    .warehouse-ui .harvest-fields select, .warehouse-ui .harvest-fields input { font-size: 16px; min-height: 44px; }
+    .farm-dashboard-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    .farm-dashboard-filters .field:nth-of-type(-n+2), .farm-dashboard-filters .btn { grid-column: 1 / -1; }
+    .farm-result-summary { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .farm-result-summary dl > div { gap: 12px; }
+    .farm-result-summary dt { font-size: 12px; }
+    .farm-result-summary dd { font-size: 12px; }
+    .farm-comparison-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .farm-comparison-bars > div { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 8px; font-size: 11px; }
+    .farm-financial-table td { min-width: 0; }
+    .farm-pick-filter { padding: 16px; }
+}

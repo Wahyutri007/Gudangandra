@@ -1,0 +1,99 @@
+name: gudang-andra
+
+x-app: &app
+  image: gudang-andra-app:local
+  build:
+    context: .
+    dockerfile: deploy/Dockerfile
+  env_file: .env.deploy
+  environment:
+    DB_CONNECTION: mysql
+    DB_HOST: database
+    DB_DATABASE: gudangandra
+    DB_USERNAME: gudangandra
+    NOTE_READER_ENABLED: 'true'
+    NOTE_READER_URL: http://note-reader:8080/v1
+    NOTE_READER_MODEL: gudangandra-nota
+  volumes:
+    - app-storage:/var/www/html/storage
+  networks: [frontend, backend]
+  restart: unless-stopped
+
+services:
+  web:
+    image: caddy:2-alpine
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Isi APP_DOMAIN di .env.deploy}
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls-data:/data
+      - tls-config:/config
+    depends_on: [app]
+    networks: [frontend]
+    restart: unless-stopped
+
+  app:
+    <<: *app
+    depends_on:
+      database:
+        condition: service_healthy
+
+  scheduler:
+    <<: *app
+    command: [php, artisan, schedule:work]
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+
+  database:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: gudangandra
+      MARIADB_USER: gudangandra
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Isi DB_PASSWORD di .env.deploy}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Isi DB_ROOT_PASSWORD di .env.deploy}
+    volumes:
+      - database-data:/var/lib/mysql
+    networks: [backend]
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  models:
+    image: alpine:3.22
+    command: [sh, /setup/download-models.sh]
+    volumes:
+      - ./deploy/download-models.sh:/setup/download-models.sh:ro
+      - note-models:/models
+    networks: [frontend]
+    restart: on-failure:3
+
+  note-reader:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:535b0b2eb8e184668698ebe8204f86ed5e57825965fc5b81b9992c556822e6b9
+    command: ['-m', /models/Qwen3VL-2B-Instruct-Q4_K_M.gguf, --mmproj, /models/mmproj-Qwen3VL-2B-Instruct-F16.gguf, --alias, gudangandra-nota, --host, 0.0.0.0, --port, '8080', '-c', '8192', '-np', '1', '-t', '4', '-ngl', '0', --no-mmproj-offload, --no-webui]
+    volumes:
+      - note-models:/models:ro
+    depends_on:
+      models:
+        condition: service_completed_successfully
+    networks: [backend]
+    mem_limit: 5g
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+    internal: true
+
+volumes:
+  app-storage:
+  database-data:
+  note-models:
+  tls-data:
+  tls-config:

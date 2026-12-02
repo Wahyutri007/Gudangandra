@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T03:51:59.541565+00:00",
+  "title": "Design System: Gudang Andra",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Warehouse Green",
+        "tonalRamp": [
+          "oklch(15% 0.0357 158.2)",
+          "oklch(25% 0.0662 158.2)",
+          "oklch(35% 0.0917 158.2)",
+          "oklch(45% 0.1019 158.2)",
+          "oklch(58% 0.1019 158.2)",
+          "oklch(70% 0.0815 158.2)",
+          "oklch(83% 0.0510 158.2)",
+          "oklch(95% 0.0183 158.2)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Deep Action Green",
+        "tonalRamp": [
+          "oklch(15% 0.0311 159.1)",
+          "oklch(25% 0.0577 159.1)",
+          "oklch(35% 0.0799 159.1)",
+          "oklch(45% 0.0887 159.1)",
+          "oklch(58% 0.0887 159.1)",
+          "oklch(70% 0.0710 159.1)",
+          "oklch(83% 0.0444 159.1)",
+          "oklch(95% 0.0160 159.1)"
+        ]
+      },
+      "primary-deep": {
+        "role": "primary",
+        "displayName": "Leaf Shade",
+        "tonalRamp": [
+          "oklch(15% 0.0229 160.7)",
+          "oklch(25% 0.0425 160.7)",
+          "oklch(35% 0.0589 160.7)",
+          "oklch(45% 0.0654 160.7)",
+          "oklch(58% 0.0654 160.7)",
+          "oklch(70% 0.0523 160.7)",
+          "oklch(83% 0.0327 160.7)",
+          "oklch(95% 0.0118 160.7)"
+        ]
+      },
+      "primary-soft": {
+        "role": "primary",
+        "displayName": "Selected Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0043 157.0)",
+          "oklch(25% 0.0080 157.0)",
+          "oklch(35% 0.0111 157.0)",
+          "oklch(45% 0.0124 157.0)",
+          "oklch(58% 0.0124 157.0)",
+          "oklch(70% 0.0099 157.0)",
+          "oklch(83% 0.0062 157.0)",
+          "oklch(95% 0.0022 157.0)"
+        ]
+      },
+      "primary-border": {
+        "role": "primary",
+        "displayName": "Soft Green Border",
+        "tonalRamp": [
+          "oklch(15% 0.0096 157.3)",
+          "oklch(25% 0.0178 157.3)",
+          "oklch(35% 0.0247 157.3)",
+          "oklch(45% 0.0274 157.3)",
+          "oklch(58% 0.0274 157.3)",
+          "oklch(70% 0.0219 157.3)",
+          "oklch(83% 0.0137 157.3)",
+          "oklch(95% 0.0049 157.3)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Work Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0)",
+          "oklch(25% 0.0000 0)",
+          "oklch(35% 0.0000 0)",
+          "oklch(45% 0.0000 0)",
+          "oklch(58% 0.0000 0)",
+          "oklch(70% 0.0000 0)",
+          "oklch(83% 0.0000 0)",
+          "oklch(95% 0.0000 0)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Cool Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.0016 258.3)",
+          "oklch(25% 0.0029 258.3)",
+          "oklch(35% 0.0041 258.3)",
+          "oklch(45% 0.0045 258.3)",
+          "oklch(58% 0.0045 258.3)",
+          "oklch(70% 0.0036 258.3)",
+          "oklch(83% 0.0023 258.3)",
+          "oklch(95% 0.0008 258.3)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Quiet Divider",
+        "tonalRamp": [
+          "oklch(15% 0.0044 255.5)",
+          "oklch(25% 0.0082 255.5)",
+          "oklch(35% 0.0114 255.5)",
+          "oklch(45% 0.0126 255.5)",
+          "oklch(58% 0.0126 255.5)",
+          "oklch(70% 0.0101 255.5)",
+          "oklch(83% 0.0063 255.5)",
+          "oklch(95% 0.0023 255.5)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Warehouse Navy",
+        "tonalRamp": [
+          "oklch(15% 0.0167 250.6)",
+          "oklch(25% 0.0311 250.6)",
+          "oklch(35% 0.0430 250.6)",
+          "oklch(45% 0.0478 250.6)",
+          "oklch(58% 0.0478 250.6)",
+          "oklch(70% 0.0382 250.6)",
+          "oklch(83% 0.0239 250.6)",
+          "oklch(95% 0.0086 250.6)"
+        ]
+      },
+      "secondary-text": {
+        "role": "neutral",
+        "displayName": "Slate Navigation",
+        "tonalRamp": [
+          "oklch(15% 0.0158 253.6)",
+          "oklch(25% 0.0294 253.6)",
+          "oklch(35% 0.0407 253.6)",
+          "oklch(45% 0.0452 253.6)",
+          "oklch(58% 0.0452 253.6)",
+          "oklch(70% 0.0362 253.6)",
+          "oklch(83% 0.0226 253.6)",
+          "oklch(95% 0.0081 253.6)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "tonalRamp": [
+          "oklch(15% 0.0131 252.7)",
+          "oklch(25% 0.0243 252.7)",
+          "oklch(35% 0.0337 252.7)",
+          "oklch(45% 0.0374 252.7)",
+          "oklch(58% 0.0374 252.7)",
+          "oklch(70% 0.0300 252.7)",
+          "oklch(83% 0.0187 252.7)",
+          "oklch(95% 0.0067 252.7)"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder Slate",
+        "tonalRamp": [
+          "oklch(15% 0.0116 253.1)",
+          "oklch(25% 0.0215 253.1)",
+          "oklch(35% 0.0298 253.1)",
+          "oklch(45% 0.0331 253.1)",
+          "oklch(58% 0.0331 253.1)",
+          "oklch(70% 0.0265 253.1)",
+          "oklch(83% 0.0166 253.1)",
+          "oklch(95% 0.0060 253.1)"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Harvest Amber",
+        "tonalRamp": [
+          "oklch(15% 0.0384 71.1)",
+          "oklch(25% 0.0714 71.1)",
+          "oklch(35% 0.0988 71.1)",
+          "oklch(45% 0.1098 71.1)",
+          "oklch(58% 0.1098 71.1)",
+          "oklch(70% 0.0878 71.1)",
+          "oklch(83% 0.0549 71.1)",
+          "oklch(95% 0.0198 71.1)"
+        ]
+      },
+      "warning-bg": {
+        "role": "secondary",
+        "displayName": "Amber Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0074 85.9)",
+          "oklch(25% 0.0137 85.9)",
+          "oklch(35% 0.0190 85.9)",
+          "oklch(45% 0.0211 85.9)",
+          "oklch(58% 0.0211 85.9)",
+          "oklch(70% 0.0169 85.9)",
+          "oklch(83% 0.0106 85.9)",
+          "oklch(95% 0.0038 85.9)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Correction Red",
+        "tonalRamp": [
+          "oklch(15% 0.0552 26.5)",
+          "oklch(25% 0.1026 26.5)",
+          "oklch(35% 0.1420 26.5)",
+          "oklch(45% 0.1578 26.5)",
+          "oklch(58% 0.1578 26.5)",
+          "oklch(70% 0.1262 26.5)",
+          "oklch(83% 0.0789 26.5)",
+          "oklch(95% 0.0284 26.5)"
+        ]
+      },
+      "danger-bg": {
+        "role": "secondary",
+        "displayName": "Red Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0057 22.1)",
+          "oklch(25% 0.0106 22.1)",
+          "oklch(35% 0.0147 22.1)",
+          "oklch(45% 0.0163 22.1)",
+          "oklch(58% 0.0163 22.1)",
+          "oklch(70% 0.0131 22.1)",
+          "oklch(83% 0.0082 22.1)",
+          "oklch(95% 0.0029 22.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Page Title",
+        "purpose": "Compact page headings; 19px on phones."
+      },
+      "headline": {
+        "displayName": "Section Heading",
+        "purpose": "Panel headings; usually 14px on phones."
+      },
+      "body": {
+        "displayName": "Interface Body",
+        "purpose": "Default administrative copy with tabular numerals."
+      },
+      "label": {
+        "displayName": "Desktop Label",
+        "purpose": "Form labels; phone entry labels use 12px."
+      },
+      "metric": {
+        "displayName": "Summary Figure",
+        "purpose": "Actual balances and totals; scales down on narrow viewports."
+      },
+      "input-touch": {
+        "displayName": "Touch Input",
+        "purpose": "Primary editable fields through 1023px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 12px 40px rgb(28 41 55 / .1)",
+        "purpose": "Daily-price dialog only; regular work panels remain flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-background",
+        "value": "background 150ms",
+        "purpose": "Shared button state change."
+      },
+      {
+        "name": "drawer",
+        "value": "transform 150ms ease-out, visibility 150ms",
+        "purpose": "Phone and tablet navigation drawer."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-phone-max",
+        "value": "359px"
+      },
+      {
+        "name": "phone-max",
+        "value": "767px"
+      },
+      {
+        "name": "tablet-min",
+        "value": "768px"
+      },
+      {
+        "name": "stacked-entry-max",
+        "value": "1023px"
+      },
+      {
+        "name": "split-entry-min",
+        "value": "1024px"
+      },
+      {
+        "name": "drawer-max",
+        "value": "1199px"
+      },
+      {
+        "name": "desktop-min",
+        "value": "1200px"
+      },
+      {
+        "name": "wide-picker-min",
+        "value": "1500px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The principal save or entry action.",
+      "html": "<button class=\"ds-btn ds-primary\" type=\"button\">Simpan sayur masuk</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:8px 14px;border:1px solid transparent;border-radius:7px;font-family:var(--font-sans,\"Public Sans\",'Segoe UI',sans-serif);font-size:12px;font-weight:500;line-height:1.55;cursor:pointer;transition:background 150ms}.ds-btn:focus-visible{outline:2px solid var(--input-focus,#24774f);outline-offset:3px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed}@media(max-width:1023px){.ds-btn{min-height:44px}}.ds-primary{background:var(--color-primary,#24774f);color:var(--color-primary-foreground,#fff)}.ds-primary:hover{background:var(--color-primary-hover,#1d6443)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A visible alternative such as saving a draft.",
+      "html": "<button class=\"ds-btn ds-secondary\" type=\"button\">Simpan sementara</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:8px 14px;border:1px solid transparent;border-radius:7px;font-family:var(--font-sans,\"Public Sans\",'Segoe UI',sans-serif);font-size:12px;font-weight:500;line-height:1.55;cursor:pointer;transition:background 150ms}.ds-btn:focus-visible{outline:2px solid var(--input-focus,#24774f);outline-offset:3px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed}@media(max-width:1023px){.ds-btn{min-height:44px}}.ds-secondary{background:var(--color-surface,#fff);color:var(--color-text,#20354b);border-color:var(--color-border,#e1e7ef)}.ds-secondary:hover{background:var(--color-background,#f5f7fa)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "A quiet inline or icon action.",
+      "html": "<button class=\"ds-btn ds-ghost\" type=\"button\">Kembali</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:8px 14px;border:1px solid transparent;border-radius:7px;font-family:var(--font-sans,\"Public Sans\",'Segoe UI',sans-serif);font-size:12px;font-weight:500;line-height:1.55;cursor:pointer;transition:background 150ms}.ds-btn:focus-visible{outline:2px solid var(--input-focus,#24774f);outline-offset:3px;}.ds-btn:disabled{opacity:.55;cursor:not-allowed}@media(max-width:1023px){.ds-btn{min-height:44px}}.ds-ghost{background:transparent;color:var(--color-muted,#607185);padding:8px}.ds-ghost:hover{background:transparent}"
+    },
+    {
+      "name": "Native Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Standard labeled numeric field with a touch-size input.",
+      "html": "<label class=\"ds-field\">Berat (kg)<input class=\"ds-input\" inputmode=\"decimal\" placeholder=\"0\" aria-label=\"Berat dalam kilogram\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font-family:var(--font-sans,\"Public Sans\",'Segoe UI',sans-serif);font-size:11px;font-weight:400;color:var(--color-text,#20354b)}.ds-input{width:100%;min-width:0;min-height:39px;padding:9px 11px;border:1px solid var(--input-border,#e1e7ef);border-radius:7px;background:var(--color-surface,#fff);color:var(--color-text,#20354b);font-family:var(--font-sans,\"Public Sans\",'Segoe UI',sans-serif);font-size:12px;font-weight:400;line-height:1.4;caret-color:var(--color-primary,#24774f);font-variant-numeric:tabular-nums}.ds-input::placeholder{color:#6a798b;opacity:1}.ds-input:focus{border-color:var(--color-primary,#24774f)}.ds-input:focus-visible{outline:2px solid var(--input-focus,#24774f);outline-offset:3px;}.ds-input[aria-invalid=true]{border-color:var(--color-danger,#b33a35)}.ds-input:disabled{background:var(--color-background,#f5f7fa);opacity:.55}@media(max-width:1023px){.ds-input{min-height:44px;font-size:16px}}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "A small textual transaction state; no action implied.",
+      "html": "<span class=\"ds-badge\">Final</span> <span class=\"ds-badge ds-warning\">Menunggu sortir</span> <span class=\"ds-badge ds-neutral\">Draft</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--color-success-bg,#edf6f0);color:var(--color-success,#1d6443);font-family:var(--font-sans,\"Public Sans\",'Segoe UI',sans-serif);font-size:10px;font-weight:500;line-height:1.5;white-space:nowrap}.ds-warning{background:var(--color-warning-bg,#fff8e9);color:var(--color-warning,#976314)}.ds-neutral{background:var(--color-background,#f5f7fa);color:var(--color-muted,#607185)}"
+    },
+    {
+      "name": "Work Panel",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A flat bordered container for grouped warehouse work.",
+      "html": "<section class=\"ds-card\"><h2>Stok gudang</h2><p>Stok dan kegiatan gudang hari ini.</p></section>",
+      "css": ".ds-card{padding:20px;border:1px solid var(--color-border,#e1e7ef);border-radius:12px;background:var(--color-surface,#fff);color:var(--color-text,#20354b);box-shadow:none;font-family:var(--font-sans,\"Public Sans\",'Segoe UI',sans-serif);font-size:13px;line-height:1.55}.ds-card h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.015em}.ds-card p{margin:5px 0 0;color:var(--color-muted,#607185);font-size:11px}@media(max-width:767px){.ds-card{padding:15px}.ds-card h2{font-size:14px}}"
+    },
+    {
+      "name": "Labeled Navigation",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "Full-label navigation with a solid current-page state.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Contoh navigasi\"><a class=\"ds-nav-link ds-current\" href=\"#beranda\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"11\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"18\" width=\"7\" height=\"3\" rx=\"1\"/></svg><span>Beranda</span></a><a class=\"ds-nav-link\" href=\"#stok\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3 9 5v9l-9 5-9-5V8l9-5Zm-9 5 9 5 9-5M12 13v9M7 5.5l9 5\"/></svg><span>Stok &amp; sisa gudang</span></a></nav>",
+      "css": ".ds-nav{max-width:220px;font-family:var(--font-sans,\"Public Sans\",'Segoe UI',sans-serif);}.ds-nav-link{display:flex;align-items:center;gap:12px;min-height:43px;padding:10px 12px;margin-bottom:3px;border-radius:9px;color:var(--neutral-700,#3d5067);font-size:12px;font-weight:500;text-decoration:none;line-height:1.55}.ds-nav-link svg{width:19px;height:19px;flex-shrink:0;stroke-width:1.65}.ds-nav-link:not(.ds-current):hover{background:var(--color-background,#f5f7fa);color:var(--green-700,#1d6443)}.ds-nav-link.ds-current{background:var(--color-primary,#24774f);color:#fff;font-weight:600}.ds-nav-link:focus-visible{outline:2px solid var(--input-focus,#24774f);outline-offset:3px;}"
+    },
+    {
+      "name": "Payment Choice",
+      "kind": "custom",
+      "description": "Native payment select, starting at Bayar nanti, with conditional amount fields.",
+      "html": "<label class=\"ds-payment\">Pembayaran<select><option value=\"later\" selected>Bayar nanti</option><option value=\"now\">Bayar lunas sekarang</option><option value=\"part\">Bayar sebagian</option></select></label>",
+      "css": ".ds-payment{display:grid;gap:6px;max-width:290px;color:var(--color-text,#20354b);font-family:var(--font-sans,\"Public Sans\",\"Segoe UI\",sans-serif);font-size:11px;line-height:1.55}.ds-payment select{width:100%;min-height:39px;padding:9px 11px;border:1px solid var(--color-border,#e1e7ef);border-radius:7px;background:var(--color-surface,#fff);color:inherit;font:inherit;font-size:12px}.ds-payment select:focus-visible{outline:2px solid var(--input-focus,#24774f);outline-offset:3px}@media(max-width:1023px){.ds-payment select{min-height:44px;font-size:16px}}@media(max-width:767px){.ds-payment{max-width:none;font-size:12px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Warehouse Workbench",
+    "overview": "A clear administrative interface for repeated warehouse work on phones and tablets. White work surfaces, cool canvas, green actions, and navy text keep people, quantities, and money easy to scan. Small vegetable photographs help identify products; the interface stays focused on controls and aligned data.\n\nThe visual system is compact and practical. Weight and spacing establish hierarchy rather than display typography or decoration. The supplied dashboard reference and the product's green vegetable identity inform the system.",
+    "keyCharacteristics": [
+      "Compact white administrative surfaces.",
+      "Green actions and explicit selected states.",
+      "Public Sans with tabular quantities and money.",
+      "Touch layouts that expand into aligned desktop rows."
+    ],
+    "rules": [
+      {
+        "name": "The Working Green Rule",
+        "body": "Use green to signal an action, selection, or positive state; keep ordinary work surfaces white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Aligned Figures Rule",
+        "body": "Keep tabular numerals for weights, prices, balances, and totals. Right-align table numbers and desktop entry totals; phone entry fields align left for editing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Reachable Save Rule",
+        "body": "Phone forms have one fixed save bar and no bottom navigation underneath it. Reserve space for the bar and safe-area insets.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do use the effective warehouse palette and locally hosted Public Sans.",
+      "Do reserve green for working actions, selection, and positive state.",
+      "Do preserve tabular figures and consistent numeric alignment.",
+      "Do retain full navigation labels in the tablet drawer.",
+      "Do account for fixed controls and safe-area insets in touch layouts."
+    ],
+    "donts": [
+      "Don't reinstate a tablet icon rail from superseded CSS declarations.",
+      "Don't add shadows to ordinary bordered panels.",
+      "Don't use oversized product imagery or display typography in the compact work interface.",
+      "Don't carry inherited guide eyebrows or text-glyph icons into new screens."
+    ]
+  }
+}

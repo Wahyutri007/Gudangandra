@@ -1,0 +1,17 @@
+<div class="wizard-context"><span>{{ $isPurchase?'Dari supplier':'Untuk pembeli' }}</span><strong>{{ $selectedParty?->name }}</strong><button type="button" class="text-action" wire:click="goToStep(2)">Ubah pilihan sayur</button></div>
+<div class="instruction-box gap"><strong>Cara mengisi</strong><p>Berat tanpa keranjang. Contoh <strong>12,5</strong> untuk 12½ kg. Harga tanpa titik ribuan, contoh <strong>5000</strong> untuk Rp5.000 per kg.</p></div>
+<div class="stack gap">
+@foreach($form['items'] as $index=>$item)
+@php
+    $grade=$grades->get($item['product_grade_id']); $subtotal='0';
+    try { $subtotal=\App\Support\Decimal::total(\App\Support\Decimal::input($item['quantity'],3),\App\Support\Decimal::input($item['price'])); } catch (\Illuminate\Validation\ValidationException $e) {}
+@endphp
+<section class="cart-item" wire:key="cart-{{ $index }}"><div class="row"><img class="cart-image" src="{{ $grade?->product->image_url ?? asset('images/products/sayur.svg') }}" alt="" width="52" height="52"><div class="grow"><h3>{{ $grade?->product->name ?? 'Sayur nonaktif' }}</h3><p class="small muted">Tersedia {{ number_format((float)($stocks[$item['product_grade_id']]??0),3,',','.') }} kg · {{ $grade?->name }}</p></div><button type="button" class="btn ghost negative" wire:click="removeItem({{ $index }})" aria-label="Hapus {{ $grade?->product->name }}"><x-icon name="trash"/></button></div>
+<div class="form-grid gap"><label class="field">Berat bersih (kg)<input wire:model.live.debounce.350ms="form.items.{{ $index }}.quantity" inputmode="decimal" placeholder="Contoh: 12,5" aria-label="Berat {{ $grade?->product->name }}" @error('form.items.'.$index.'.quantity') aria-invalid="true" @enderror>@error('form.items.'.$index.'.quantity')<span class="negative">{{ $message }}</span>@enderror</label><label class="field">Harga {{ $isPurchase?'beli':'jual' }} per kg (Rp)<input wire:model.live.debounce.350ms="form.items.{{ $index }}.price" inputmode="decimal" placeholder="Contoh: 5000" aria-label="Harga {{ $grade?->product->name }}" @cannot('set-prices') readonly @endcannot @error('form.items.'.$index.'.price') aria-invalid="true" @enderror>@error('form.items.'.$index.'.price')<span class="negative">{{ $message }}</span>@enderror</label></div>
+@if($grade && $grade->product->grades->count()>1)<label class="field gap">Kualitas sayur<select wire:model.live="form.items.{{ $index }}.product_grade_id">@foreach($grade->product->grades as $choice)<option value="{{ $choice->id }}">{{ $choice->name }}</option>@endforeach</select></label><button type="button" class="text-action gap" wire:click="selectProduct({{ $grade->product_id }},true)">+ Tambah kualitas lain</button>@endif
+<div class="total-row gap"><span class="muted">Jumlah {{ $grade?->product->name }}</span><strong>@rupiah($subtotal)</strong></div></section>
+@endforeach
+</div>
+@if(!count($form['items']))<p class="alert gap">Belum ada sayur. <button type="button" class="text-action" wire:click="goToStep(2)">Kembali pilih sayur</button></p>@endif
+<div class="due-box gap"><span>Total {{ $isPurchase?'hak supplier':'pengiriman' }}</span><strong class="entry-total">@rupiah($total)</strong></div>
+@can('set-prices')@if($isPurchase)<label class="row small gap"><input type="checkbox" wire:model="rememberPrices"> Pakai harga ini untuk transaksi hari ini</label>@else<p class="small muted gap">Harga khusus hanya untuk nota penjualan ini. Harga harian tidak berubah.</p>@endif @else<p class="small muted gap">Harga mengikuti harga hari ini. Hubungi pemilik jika harga belum tersedia.</p>@endcan

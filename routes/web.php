@@ -1,50 +1,78 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GettingStartedController;
+use App\Http\Controllers\MasterController;
+use App\Http\Controllers\PartyStatementController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\WarehouseController;
+use App\Http\Controllers\FarmerCropController;
+use App\Http\Controllers\ForecastController;
+use App\Http\Controllers\FarmDashboardController;
+use App\Http\Controllers\FarmPeriodController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BarangMasukController;
-use App\Http\Controllers\BarangGradeController;
-use App\Http\Controllers\SupplierController;
-use App\Http\Controllers\LayoutsController;
 
-Route::get('/layout', [LayoutsController::class, 'index'])->name('layout.index');
-
-// routes/web.php
-Route::get('/barang_masuk/harga-by-tanggal', [\App\Http\Controllers\BarangMasukController::class,'getHargaByTanggal'])
-    ->name('barang_masuk.harga');
-
-
-/* ===== Barang Masuk ===== */
-Route::get('/barang_masuk',                    [BarangMasukController::class, 'index'])->name('barang_masuk.index');
-Route::get('/barang_masuk/create',             [BarangMasukController::class, 'create'])->name('barang_masuk.create');
-Route::post('/barang_masuk/store',             [BarangMasukController::class, 'store'])->name('barang_masuk.store');
-Route::put('/barang_masuk/{bm}/status',        [BarangMasukController::class, 'updateStatus'])->name('barang_masuk.status');
-Route::delete('/barang_masuk/{bm}',            [BarangMasukController::class, 'destroy'])->name('barang_masuk.destroy');
-Route::get('/barang_masuk/harga-by-tanggal',   [BarangMasukController::class, 'getHargaByTanggal'])->name('barang_masuk.harga');
-
-/* Items (modal views) */
-Route::get('/barang_masuk/{bm}/items/create',  [BarangMasukController::class, 'createItem'])->name('barang_masuk.items.create');
-Route::get('/barang_masuk/items/{item}/edit',  [BarangMasukController::class, 'editItem'])->name('barang_masuk.items.edit');
-Route::get('/barang_masuk/items/{item}/delete',[BarangMasukController::class, 'deleteItemView'])->name('barang_masuk.items.delete');
-
-/* Items (actions) */
-Route::post('/barang_masuk/{bm}/items',        [BarangMasukController::class, 'storeItem'])->name('barang_masuk.items.store');
-Route::put('/barang_masuk/items/{item}',       [BarangMasukController::class, 'updateItem'])->name('barang_masuk.items.update');
-Route::delete('/barang_masuk/items/{item}',    [BarangMasukController::class, 'destroyItem'])->name('barang_masuk.items.destroy');
-
-/* ===== Barang Grade ===== */
-Route::get('/barang_grade',            [BarangGradeController::class, 'index'])->name('barang_grade.index');
-Route::get('/barang_grade/create',     [BarangGradeController::class, 'create'])->name('barang_grade.create');
-Route::post('/barang_grade',           [BarangGradeController::class, 'store'])->name('barang_grade.store');
-Route::put('/barang_grade/{grade}',    [BarangGradeController::class, 'update'])->name('barang_grade.update');
-Route::delete('/barang_grade/{grade}', [BarangGradeController::class, 'destroy'])->name('barang_grade.destroy');
-
-/* ===== Supplier ===== */
-Route::get('/supplier',                [SupplierController::class, 'index'])->name('supplier.index');
-Route::get('/supplier/create',         [SupplierController::class, 'create'])->name('supplier.create');
-Route::post('/supplier/store',         [SupplierController::class, 'store'])->name('supplier.store');
-Route::get('/supplier/{id}/edit',      [SupplierController::class, 'edit'])->name('supplier.edit');
-Route::put('/supplier/{id}',           [SupplierController::class, 'update'])->name('supplier.update');
-Route::delete('/supplier/{id}',        [SupplierController::class, 'destroy'])->name('supplier.destroy');
-
-/* ===== Default ===== */
-Route::get('/', fn() => redirect()->route('barang_masuk.index'));
+Route::middleware('guest')->group(function () {
+    Route::get('/login', fn () => view('auth.login'))->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:20,1');
+    Route::match(['get', 'post'], '/setup', [AuthController::class, 'setup'])->middleware('throttle:10,1')->name('setup');
+});
+Route::middleware(['auth', 'active'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/', [WarehouseController::class, 'dashboard'])->name('dashboard');
+    Route::get('/menu', fn () => view('warehouse.menu'))->name('menu');
+    Route::view('/favorit', 'warehouse.favorites')->name('favorites');
+    Route::get('/prediksi', [ForecastController::class, 'index'])->name('forecasts');
+    Route::get('/simulasi/unduh', [ForecastController::class, 'simulationDownload'])->name('simulation.download');
+    Route::get('/prediksi/acuan', [ForecastController::class, 'inputs'])->name('forecasts.inputs');
+    Route::post('/prediksi/harga-pasar', [ForecastController::class, 'market'])->name('forecasts.market');
+    Route::post('/prediksi/faktor', [ForecastController::class, 'factor'])->name('forecasts.factor');
+    Route::post('/prediksi/faktor/{id}/hapus', [ForecastController::class, 'deleteFactor'])->name('forecasts.factor-delete');
+    Route::post('/prediksi/padanan', [ForecastController::class, 'mapping'])->name('forecasts.mapping');
+    Route::post('/prediksi/lokasi-cuaca', [ForecastController::class, 'weatherLocation'])->name('forecasts.weather-location');
+    Route::get('/tanam-petani', [FarmerCropController::class, 'index'])->name('crops.index');
+    Route::get('/tanam-petani/baru', [FarmerCropController::class, 'create'])->name('crops.create');
+    Route::post('/tanam-petani', [FarmerCropController::class, 'store'])->name('crops.store');
+    Route::get('/tanam-petani/{crop}', [FarmerCropController::class, 'show'])->name('crops.show');
+    Route::post('/tanam-petani/{crop}/selesai', [FarmerCropController::class, 'finish'])->name('crops.finish');
+    Route::get('/tanam-petani/{crop}/edit', [FarmerCropController::class, 'edit'])->name('crops.edit');
+    Route::post('/tanam-petani/{crop}', [FarmerCropController::class, 'update'])->name('crops.update');
+    Route::get('/panduan', fn () => view('warehouse.guide'))->name('guide');
+    Route::get('/mulai', [GettingStartedController::class,'index'])->name('getting-started');
+    Route::post('/mulai/tanpa-saldo-lama', [GettingStartedController::class,'zeroStart'])->name('getting-started.zero');
+    Route::get('/jemput-uang', [WarehouseController::class, 'collections'])->name('collections');
+    Route::post('/sayur/siapkan', [MasterController::class, 'prepareCatalog'])->name('catalog.prepare');
+    Route::get('/sayur/{product}/gambar', [MasterController::class, 'image'])->name('products.image');
+    Route::post('/sayur/{product}/gambar', [MasterController::class, 'uploadImage'])->name('products.image-upload');
+    Route::get('/transaksi/{type}/baru', [WarehouseController::class, 'create'])->name('transactions.create');
+    Route::get('/transaksi/{type}', [WarehouseController::class, 'index'])->name('transactions.index');
+    Route::get('/nota/{document}', [WarehouseController::class, 'show'])->name('documents.show');
+    Route::get('/nota/{document}/edit', [WarehouseController::class, 'edit'])->name('documents.edit');
+    Route::post('/nota/{document}/batal', [WarehouseController::class, 'cancel'])->name('documents.cancel');
+    Route::get('/nota/{document}/cetak', [WarehouseController::class, 'print'])->name('documents.print');
+    Route::post('/nota/{document}/bukti', [SettingsController::class, 'evidence'])->name('documents.evidence');
+    Route::get('/nota/{document}/bukti', [SettingsController::class, 'downloadEvidence'])->name('documents.evidence-download');
+    Route::get('/stok', [WarehouseController::class, 'inventory'])->name('inventory');
+    Route::get('/master/{kind}', [MasterController::class, 'index'])->name('master.index');
+    Route::get('/master/{kind}/{id}/edit', [MasterController::class, 'index'])->name('master.edit');
+    Route::post('/master/{kind}/{id?}', [MasterController::class, 'save'])->name('master.save');
+    Route::post('/master/{kind}/{id}/status', [MasterController::class, 'toggle'])->name('master.toggle');
+    Route::get('/buku-besar/{party}', [MasterController::class, 'party'])->name('parties.show');
+    Route::get('/buku-besar/{party}/whatsapp', [PartyStatementController::class, 'show'])->name('parties.whatsapp');
+    Route::get('/laporan', [ReportController::class, 'index'])->name('reports');
+    Route::get('/ladang', FarmDashboardController::class)->name('farms.dashboard');
+    Route::post('/ladang/{farm}/periode', [FarmPeriodController::class, 'start'])->name('farms.periods.start');
+    Route::get('/ladang/{farm}/tanam-baru', [FarmPeriodController::class, 'create'])->name('farms.periods.create');
+    Route::get('/ladang/{farm}/periode/{period}/tutup', [FarmPeriodController::class, 'finish'])->name('farms.periods.finish');
+    Route::post('/ladang/{farm}/periode/{period}/tutup', [FarmPeriodController::class, 'close'])->name('farms.periods.close');
+    Route::get('/laporan/ekspor/{format}', [ReportController::class, 'export'])->name('reports.export');
+    Route::get('/tutup-buku', [WarehouseController::class, 'closings'])->name('closings');
+    Route::post('/tutup-buku', [WarehouseController::class, 'close'])->name('closings.store');
+    Route::post('/tutup-buku/{closing}/verifikasi', [WarehouseController::class, 'verify'])->name('closings.verify');
+    Route::get('/pengaturan', [SettingsController::class, 'index'])->name('settings');
+    Route::post('/pengaturan', [SettingsController::class, 'save'])->name('settings.save');
+    Route::get('/pengaturan/tes-cetak', [SettingsController::class, 'testPrint'])->name('settings.test-print');
+    Route::post('/pengaturan/backup', [SettingsController::class, 'backup'])->name('settings.backup');
+    Route::get('/arsip',[SettingsController::class, 'legacy'])->name('legacy');
+});

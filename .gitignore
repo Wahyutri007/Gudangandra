@@ -19,6 +19,15 @@
 /storage/*.key
 /storage/pail
 /vendor
+/.tools
+/storage/app/backups
+/playwright-report
+/test-results
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/.impeccable/review/forecast/
+/storage/framework/scheduler-service.lock
+/storage/framework/simulation-service.lock
+/storage/framework/note-reader.pid
+/.env.deploy

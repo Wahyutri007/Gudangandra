@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "name": "sale-empty",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "name": "purchase-empty",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "name": "sale-empty",
+      "width": 375,
+      "height": 667
+    },
+    {
+      "name": "purchase-empty",
+      "width": 375,
+      "height": 667
+    },
+    {
+      "name": "sale-empty",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "purchase-empty",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "sale-empty",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "name": "purchase-empty",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "name": "sale-empty",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "purchase-empty",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "sale-empty",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "purchase-empty",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "sale-filled",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "name": "sale-filled",
+      "width": 375,
+      "height": 667
+    },
+    {
+      "name": "sale-filled",
+      "width": 390,
+      "height": 480
+    },
+    {
+      "name": "sale-filled",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "sale-filled",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "name": "sale-filled",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "name": "sale-filled",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "purchase-filled",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "catalogueExpansionWorks": true,
+  "headingsVisible": true,
+  "staleLayoutRemoved": true,
+  "draftSaved": true,
+  "shipmentSaved": true,
+  "purchaseHarvest17Saved": true,
+  "errors": []
+}

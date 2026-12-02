@@ -1,0 +1,106 @@
+import { chromium, expect } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+
+const base = 'http://127.0.0.1:8013';
+const env = { ...process.env, DB_CONNECTION: 'mysql', DB_DATABASE: 'gudangandra_preview', DB_URL: '', APP_CONFIG_CACHE: 'storage/framework/farm-period-browser-config.php' };
+const fixture = JSON.parse(execFileSync('php', ['scripts/seed-farm-period-browser.php'], { env, encoding: 'utf8' }));
+const dir = '.impeccable/review/farm-period';
+fs.mkdirSync(dir, { recursive: true });
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const page = await browser.newPage();
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+let checks = 0;
+const capture = async (name, path) => {
+    for (const width of [320, 390, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 1000 });
+        if (path) await page.goto(base + path);
+        await page.evaluate(async () => { document.activeElement?.blur(); scrollTo({ top: 0, behavior: 'instant' }); await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+        await page.locator('.sidebar').evaluate(async el => { await Promise.all(el.getAnimations().map(a => a.finished.catch(() => {}))); });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${name} ${width}`).toBeLessThanOrEqual(width + 1);
+        expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('Public Sans');
+        if (['close', 'new-planting'].includes(name)) await expect(page.locator('.farm-period-form h2')).toContainText('Ladang A periode QA');
+        if (name === 'close') await expect(page.locator('.farm-period-form')).toContainText('Periode 1');
+        if ([390, 1440].includes(width)) await page.screenshot({ path: `${dir}/${name}-${width}.png`, fullPage: true });
+        checks++;
+    }
+};
+try {
+    await page.goto('http://127.0.0.1:8000/login');
+    const styles = await page.locator('link[rel="stylesheet"]').evaluateAll(links => links.map(link => link.href));
+    expect(styles.some(href => href.includes('/build/assets/'))).toBe(true);
+    expect(styles.some(href => href.includes(':5173'))).toBe(false);
+    for (const href of styles) expect((await page.request.get(href)).ok()).toBe(true);
+    await page.goto(base + '/login');
+    await page.getByLabel('Email', { exact: true }).fill('browser@gudangandra.test');
+    await page.getByLabel('Kata sandi', { exact: true }).fill('browser-test-only-2026');
+    await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+    await page.waitForURL(base + '/');
+    if (await page.locator('.price-day-dialog[open]').count()) {
+        await page.getByRole('button', { name: /Kosongkan dulu/ }).click();
+        await expect(page.locator('.price-day-dialog')).not.toBeVisible();
+    }
+    await capture('master', `/master/farms?q=periode+QA`);
+    await page.goto(base + '/transaksi/harvest/baru');
+    const farmSelect = page.getByRole('combobox', { name: 'Ladang', exact: true });
+    await farmSelect.selectOption(String(fixture.farms[0].id));
+    const gradeSelect = page.getByRole('combobox', { name: /^Sayur \/ grade/ });
+    await expect(gradeSelect).toHaveValue(String(fixture.products[0].grade));
+    await expect(gradeSelect).toContainText(fixture.products[0].name);
+    await expect(gradeSelect).not.toContainText(fixture.products[1].name);
+    await farmSelect.selectOption(String(fixture.farms[1].id));
+    await expect(gradeSelect).toHaveValue(String(fixture.products[1].grade));
+    await expect(gradeSelect).not.toContainText(fixture.products[0].name);
+    await farmSelect.selectOption(String(fixture.farms[0].id));
+    await expect(gradeSelect).toHaveValue(String(fixture.products[0].grade));
+    await page.getByLabel('Kotor (kg)', { exact: true }).fill('10');
+    await page.getByLabel('Berat (kg)', { exact: true }).fill('10');
+    await page.getByLabel('Biaya per kg (Rp)', { exact: true }).fill('1000');
+    await page.getByRole('combobox', { name: 'Panen ke baris 1', exact: true }).selectOption('15');
+    await page.evaluate(() => document.activeElement?.blur());
+    await expect(page.locator('.form-aside .total-row strong')).toContainText('10.000');
+    await capture('harvest');
+    await page.getByRole('button', { name: 'Simpan panen', exact: true }).click();
+    await page.waitForURL(/\/nota\/\d+$/);
+    await expect(page.locator('main')).toContainText('Panen ke-15');
+    const farm = fixture.farms[0];
+    await capture('close', `/ladang/${farm.id}/periode/${farm.period}/tutup`);
+    await expect(page.locator('.total-row')).toContainText('90.000');
+    await page.getByRole('button', { name: 'Tutup panen periode ini', exact: true }).click();
+    await page.waitForURL(/\/master\/farms/);
+    await capture('new-planting', `/ladang/${farm.id}/tanam-baru`);
+    await page.getByLabel('Cari tanaman', { exact: true }).fill(fixture.products[1].name);
+    await page.getByRole('checkbox', { name: fixture.products[1].name, exact: true }).check();
+    await page.getByRole('button', { name: 'Mulai periode tanam', exact: true }).click();
+    await page.waitForURL(/\/master\/farms/);
+    await page.goto(base + '/transaksi/harvest/baru');
+    await page.getByRole('combobox', { name: 'Ladang', exact: true }).selectOption(String(farm.id));
+    await expect(page.getByRole('combobox', { name: /^Sayur \/ grade/ })).toHaveValue(String(fixture.products[1].grade));
+    await expect(page.getByRole('combobox', { name: /^Sayur \/ grade/ })).not.toContainText(fixture.products[0].name);
+    await expect(page.getByRole('combobox', { name: 'Panen ke baris 1', exact: true })).toHaveValue('1');
+    await capture('dashboard', `/ladang?farm_id=${farm.id}`);
+    await expect(page.locator('.farm-period-history')).toContainText('11 hari');
+    await capture('old-period', `/ladang?farm_period_id=${farm.period}`);
+    await expect(page.locator('.farm-financial-table')).toContainText(fixture.products[0].name);
+    await expect(page.locator('.farm-financial-table')).not.toContainText(fixture.products[1].name);
+    await page.locator('.farm-financial-table a.positive').first().click();
+    expect(new URL(page.url()).searchParams.get('farm_period_id')).toBe(String(farm.period));
+    await page.goto(`${base}/laporan?mode=farms&farm_period_id=${farm.period}`);
+    await expect(page.locator('input[name="farm_period_id"]')).toHaveValue(String(farm.period));
+    await page.getByRole('button', { name: 'Tampilkan laporan', exact: true }).click();
+    expect(new URL(page.url()).searchParams.get('farm_period_id')).toBe(String(farm.period));
+    const result = JSON.parse(execFileSync('php', ['scripts/seed-farm-period-browser.php', 'verify', String(farm.id)], { env, encoding: 'utf8' }));
+    expect(result.periods).toHaveLength(2);
+    expect(result.totals['1'].production).toBe('100000.00');
+    expect(result.totals['1'].wip).toBe('0.00');
+    expect(result.totals['1'].loss).toBe('90000.00');
+    expect(result.totals['2'].production).toBe('0.00');
+    expect(result.totals['2'].wip).toBe('0.00');
+    expect(errors).toEqual([]);
+    fs.writeFileSync(`${dir}/verification.json`, JSON.stringify({ responsiveChecks: checks, staticAssetsHealthy: true, dropdownFiltered: true, numberReset: true, ...result, errors }, null, 2));
+    console.log(JSON.stringify({ responsiveChecks: checks, staticAssetsHealthy: true, periodLifecycle: true, errors }));
+} finally {
+    await page.screenshot({ path: `${dir}/last-page.png`, fullPage: true }).catch(() => {});
+    await browser.close();
+}

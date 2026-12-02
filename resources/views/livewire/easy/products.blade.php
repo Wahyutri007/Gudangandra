@@ -1,0 +1,10 @@
+<div class="wizard-context"><span>{{ $isPurchase ? 'Dari supplier' : 'Untuk pembeli' }}</span><strong>{{ $selectedParty?->name }}</strong><button type="button" class="text-action" wire:click="goToStep(1)">Ubah</button></div>
+<div class="row between gap"><label class="field grow">Cari sayur<input type="search" wire:model.live.debounce.250ms="productSearch" placeholder="Contoh: tomat, terong, buncis"></label><span class="badge neutral">{{ count($form['items']) }} dipilih</span></div>
+@if(count($form['items']))<div class="picked-products gap"><div class="row between"><strong class="small">Sayur yang dipilih</strong><button type="button" class="btn secondary small" wire:click="nextStep" wire:loading.attr="disabled">Isi berat & harga →</button></div><div class="row">@foreach($form['items'] as $index=>$item)@php($grade=$grades->get($item['product_grade_id']))<button type="button" class="picked-chip" wire:click="removeItem({{ $index }})" aria-label="Hapus {{ $grade?->product->name }}">{{ $grade?->product->name }} <span aria-hidden="true">×</span></button>@endforeach</div></div>@endif
+<div class="product-grid wizard-products gap">
+@foreach($visibleProducts as $product)
+@php($selected=collect($form['items'])->contains(fn($item)=>$product->grades->contains('id',$item['product_grade_id'])))
+<button type="button" @class(['product-tile','selected'=>$selected]) wire:click="selectProduct({{ $product->id }})" wire:key="product-{{ $product->id }}" aria-label="Pilih {{ $product->name }}" aria-pressed="{{ $selected?'true':'false' }}"><img src="{{ $product->image_url }}" alt="{{ $product->name }}" width="200" height="150" loading="lazy"><span class="product-name">{{ $product->name }}</span><span class="small">{{ $selected?'✓ Sudah dipilih':number_format((float)$product->grades->sum(fn($g)=>$stocks[$g->id]??0),2,',','.').' kg tersedia' }}</span></button>
+@endforeach
+</div>
+@if($visibleProducts->isEmpty())<p class="muted gap">Sayur tidak ditemukan. Coba nama lain. @can('manage')<a class="positive" href="{{ route('master.index','products') }}" target="_blank" rel="noopener">Tambah jenis sayur</a>@endcan</p>@endif
